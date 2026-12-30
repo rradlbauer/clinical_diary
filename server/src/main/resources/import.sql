@@ -12,18 +12,18 @@ INSERT INTO PUBLIC.ICD_CODE (ID, CODE, DESCRIPTION) VALUES (7, 'G43', 'Migräne'
 INSERT INTO PUBLIC.ICD_CODE (ID, CODE, DESCRIPTION) VALUES (8, 'K29', 'Gastritis und Duodenitis');
 
 -- 2. User-Basisdaten (IDs 1 bis 12)
-INSERT INTO PUBLIC.USERS (ID, ACTIVE, EMAIL, NAME, PASSWORD) VALUES (1, true, 'admin@hospital.com', 'Admin User', 'admin123');
-INSERT INTO PUBLIC.USERS (ID, ACTIVE, EMAIL, NAME, PASSWORD) VALUES (2, true, 'dr.house@hospital.com', 'Dr. Gregory House', 'doctor123');
-INSERT INTO PUBLIC.USERS (ID, ACTIVE, EMAIL, NAME, PASSWORD) VALUES (3, true, 'john.doe@gmail.com', 'John Doe', 'patient123');
-INSERT INTO PUBLIC.USERS (ID, ACTIVE, EMAIL, NAME, PASSWORD) VALUES (4, true, 'jane.smith@gmail.com', 'Jane Smith', 'patient123');
-INSERT INTO PUBLIC.USERS (ID, ACTIVE, EMAIL, NAME, PASSWORD) VALUES (5, true, 'admin2@hospital.com', 'Maria Administrator', 'admin123');
-INSERT INTO PUBLIC.USERS (ID, ACTIVE, EMAIL, NAME, PASSWORD) VALUES (6, true, 'dr.wilson@hospital.com', 'Dr. James Wilson', 'doctor123');
-INSERT INTO PUBLIC.USERS (ID, ACTIVE, EMAIL, NAME, PASSWORD) VALUES (7, true, 'dr.cuddy@hospital.com', 'Dr. Lisa Cuddy', 'doctor123');
-INSERT INTO PUBLIC.USERS (ID, ACTIVE, EMAIL, NAME, PASSWORD) VALUES (8, true, 'anna.huber@gmail.com', 'Anna Huber', 'patient123');
-INSERT INTO PUBLIC.USERS (ID, ACTIVE, EMAIL, NAME, PASSWORD) VALUES (9, true, 'max.gruber@gmail.com', 'Max Gruber', 'patient123');
-INSERT INTO PUBLIC.USERS (ID, ACTIVE, EMAIL, NAME, PASSWORD) VALUES (10, true, 'sophie.mayer@gmail.com', 'Sophie Mayer', 'patient123');
-INSERT INTO PUBLIC.USERS (ID, ACTIVE, EMAIL, NAME, PASSWORD) VALUES (11, true, 'lukas.berger@gmail.com', 'Lukas Berger', 'patient123');
-INSERT INTO PUBLIC.USERS (ID, ACTIVE, EMAIL, NAME, PASSWORD) VALUES (12, false, 'inaktiv.user@gmail.com', 'Erika Inaktiv', 'patient123');
+INSERT INTO PUBLIC.USERS (ID, ACTIVE, EMAIL, NAME, PASSWORD) VALUES (1, true, 'admin@hospital.com', 'Admin User', '$2a$10$TNHZMDt63k9HuUaPO2QFvezlNIxk1vPPAqtzTXuWkdOpUgyYrZkMG');
+INSERT INTO PUBLIC.USERS (ID, ACTIVE, EMAIL, NAME, PASSWORD) VALUES (2, true, 'dr.house@hospital.com', 'Dr. Gregory House', '$2a$10$TNHZMDt63k9HuUaPO2QFvezlNIxk1vPPAqtzTXuWkdOpUgyYrZkMG');
+INSERT INTO PUBLIC.USERS (ID, ACTIVE, EMAIL, NAME, PASSWORD) VALUES (3, true, 'john.doe@gmail.com', 'John Doe', '$2a$10$TNHZMDt63k9HuUaPO2QFvezlNIxk1vPPAqtzTXuWkdOpUgyYrZkMG');
+INSERT INTO PUBLIC.USERS (ID, ACTIVE, EMAIL, NAME, PASSWORD) VALUES (4, true, 'jane.smith@gmail.com', 'Jane Smith', '$2a$10$TNHZMDt63k9HuUaPO2QFvezlNIxk1vPPAqtzTXuWkdOpUgyYrZkMG');
+INSERT INTO PUBLIC.USERS (ID, ACTIVE, EMAIL, NAME, PASSWORD) VALUES (5, true, 'admin2@hospital.com', 'Maria Administrator', '$2a$10$TNHZMDt63k9HuUaPO2QFvezlNIxk1vPPAqtzTXuWkdOpUgyYrZkMG');
+INSERT INTO PUBLIC.USERS (ID, ACTIVE, EMAIL, NAME, PASSWORD) VALUES (6, true, 'dr.wilson@hospital.com', 'Dr. James Wilson', '$2a$10$TNHZMDt63k9HuUaPO2QFvezlNIxk1vPPAqtzTXuWkdOpUgyYrZkMG');
+INSERT INTO PUBLIC.USERS (ID, ACTIVE, EMAIL, NAME, PASSWORD) VALUES (7, true, 'dr.cuddy@hospital.com', 'Dr. Lisa Cuddy', '$2a$10$TNHZMDt63k9HuUaPO2QFvezlNIxk1vPPAqtzTXuWkdOpUgyYrZkMG');
+INSERT INTO PUBLIC.USERS (ID, ACTIVE, EMAIL, NAME, PASSWORD) VALUES (8, true, 'anna.huber@gmail.com', 'Anna Huber', '$2a$10$TNHZMDt63k9HuUaPO2QFvezlNIxk1vPPAqtzTXuWkdOpUgyYrZkMG');
+INSERT INTO PUBLIC.USERS (ID, ACTIVE, EMAIL, NAME, PASSWORD) VALUES (9, true, 'max.gruber@gmail.com', 'Max Gruber', '$2a$10$TNHZMDt63k9HuUaPO2QFvezlNIxk1vPPAqtzTXuWkdOpUgyYrZkMG');
+INSERT INTO PUBLIC.USERS (ID, ACTIVE, EMAIL, NAME, PASSWORD) VALUES (10, true, 'sophie.mayer@gmail.com', 'Sophie Mayer', '$2a$10$TNHZMDt63k9HuUaPO2QFvezlNIxk1vPPAqtzTXuWkdOpUgyYrZkMG');
+INSERT INTO PUBLIC.USERS (ID, ACTIVE, EMAIL, NAME, PASSWORD) VALUES (11, true, 'lukas.berger@gmail.com', 'Lukas Berger', '$2a$10$TNHZMDt63k9HuUaPO2QFvezlNIxk1vPPAqtzTXuWkdOpUgyYrZkMG');
+INSERT INTO PUBLIC.USERS (ID, ACTIVE, EMAIL, NAME, PASSWORD) VALUES (12, false, 'inaktiv.user@gmail.com', 'Erika Inaktiv', '$2a$10$TNHZMDt63k9HuUaPO2QFvezlNIxk1vPPAqtzTXuWkdOpUgyYrZkMG');
 
 -- 3. Spezifische Rollen-Tabellen
 INSERT INTO PUBLIC.ADMINS (ID) VALUES (1);
