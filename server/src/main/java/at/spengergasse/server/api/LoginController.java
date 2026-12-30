@@ -9,10 +9,10 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api")
-public class NaiveLoginController {
+public class LoginController {
     private final UserRepository userRepository;
 
-    public NaiveLoginController(UserRepository userRepository) {
+    public LoginController(UserRepository userRepository) {
         this.userRepository = userRepository;
     }
 
