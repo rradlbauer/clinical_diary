@@ -44,7 +44,7 @@ async function fillMedicationCauseDropdown() {
     const causeDropdown = document.getElementById("reason") as HTMLSelectElement;
     causeDropdown.innerHTML = '<option value="">Select a reason</option>'; // reset the dropdown
 
-    const healthRecordsResponse = await fetch(`${Configuration.ServerUrl}/api/records/${user.id}`, {
+    const healthRecordsResponse = await fetch(`${Configuration.ServerUrl}/api/records`, {
         credentials: "include" // Include cookies in the request
     });
     if (!healthRecordsResponse.ok) {
@@ -73,7 +73,7 @@ async function fillMedicationCauseDropdown() {
 //===================== send a new record to server ==========================
 async function sendRecordToServer(record: HealthRecord | IllnessRecord | MedicationRecord): Promise<void> {
     try {
-        const response = await fetch(`${Configuration.ServerUrl}/api/records/${user.id}`, {
+        const response = await fetch(`${Configuration.ServerUrl}/api/records`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
