@@ -1,3 +1,4 @@
+import { Configuration } from "./config.js";
 import type { User } from "./user_types";
 
 const send = document.querySelector("#send") as HTMLButtonElement;
@@ -8,7 +9,7 @@ send.addEventListener("click", async () => {
     const emailValue = email.value;
     const passwordValue = password.value;
     try {
-        const response = await fetch("http://localhost:8080/api/login", {
+        const response = await fetch(`${Configuration.ServerUrl}/api/login`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -16,8 +17,7 @@ send.addEventListener("click", async () => {
             body: JSON.stringify({
                 email: emailValue,
                 password: passwordValue
-            }),
-            credentials: "include" // Include cookies in the request
+            })
         });
         if (response.ok) {
             const user = await response.json() as User;

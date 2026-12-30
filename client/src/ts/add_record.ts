@@ -1,3 +1,4 @@
+import { Configuration } from "./config.js";
 import { healthRecords, type HealthRecord, type IllnessRecord, type MedicationRecord } from "./record_types.js";
 import type { User, Patient } from "./user_types.js";
 
@@ -43,9 +44,7 @@ async function fillMedicationCauseDropdown() {
     const causeDropdown = document.getElementById("reason") as HTMLSelectElement;
     causeDropdown.innerHTML = '<option value="">Select a reason</option>'; // reset the dropdown
 
-    const healthRecordsResponse = await fetch(`http://localhost:8080/api/records/${user.id}`, {
-        credentials: "include" // Include cookies in the request
-    });
+    const healthRecordsResponse = await fetch(`${Configuration.ServerUrl}/api/records/${user.id}`);
     if (!healthRecordsResponse.ok) {
         console.error(`Failed to fetch health records: ${healthRecordsResponse.status}`);
         return;
@@ -72,13 +71,12 @@ async function fillMedicationCauseDropdown() {
 //===================== send a new record to server ==========================
 async function sendRecordToServer(record: HealthRecord | IllnessRecord | MedicationRecord): Promise<void> {
     try {
-        const response = await fetch(`http://localhost:8080/api/records/${user.id}`, {
+        const response = await fetch(`${Configuration.ServerUrl}/api/records/${user.id}`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify(record),
-            credentials: "include" // Include cookies in the request
+            body: JSON.stringify(record)
         });
         if (!response.ok) {
             throw new Error(`HTTP error! status: ${response.status}`);

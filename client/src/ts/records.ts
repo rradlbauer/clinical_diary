@@ -1,11 +1,10 @@
 import type { HealthRecord, IllnessRecord, MedicationRecord } from "./record_types";
 import type { User } from "./user_types";
+import { Configuration } from "./config.js";
 
 async function fetchHealthRecords(userId: number): Promise<(HealthRecord | IllnessRecord | MedicationRecord)[]> {
     try {
-        const response = await fetch(`http://localhost:8080/api/records/${userId}`, {
-            credentials: "include" // Include cookies in the request
-        });
+        const response = await fetch(`${Configuration.ServerUrl}/api/records/${userId}`);
         if (!response.ok) {
             throw new Error(`HTTP error! status: ${response.status}`);
         }
