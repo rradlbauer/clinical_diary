@@ -1,0 +1,11 @@
+.form-group {
+  margin-bottom: 15px;
+}
+.form {
+  background-color: #f9f9f9;  
+  padding: 20px;
+}
+*:placeholder-shown[required], input:invalid[required] {
+  border-color: red;
+  border-width: 2px;
+}

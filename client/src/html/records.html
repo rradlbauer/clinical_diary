@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Records</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <script src="../../dist/ts/records.js" type="module"></script>
+</head>
+
+<body>
+    <h1>Health Records of Patient <span id="patientName"></span></h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Begin</th>
+                <th>End</th>
+                <th>Type</th>
+            </tr>
+        </thead>
+        <tbody id="recordsTableBody">
+            <!-- Records will be dynamically inserted here -->
+        </tbody>
+    </table>
+
+    <div class="form-group">
+        <button id="addRecordButton" class="btn btn-primary">Add Record</button>
+        <button id="logoutButton" class="btn btn-danger">Logout</button>
+    </div>
+</body>
+
+</html>

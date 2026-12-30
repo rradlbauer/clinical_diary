@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Record</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/styles.css">
+    <script src="../../dist/ts/add_record.js" type="module"></script>
+</head>
+
+<body>
+
+</body>
+<main class="container">
+
+    <!---------------------------------------
+        
+            Form for adding new health records 
+            
+        ----------------------------------------->
+    <form id="recordForm" class="form">
+        <h1>Add Health Record</h1>
+        <!-- radio button to select the record type -->
+        <div class="form-group">
+            Choose Record Type:<br />
+            <input type="radio" id="illness" name="recordType" value="illness">
+            <label for="illness">Illness</label>
+            <input type="radio" id="medication" name="recordType" value="medication">
+            <label for="medication">Medication</label>
+            <input type="radio" id="treatment" name="recordType" value="treatment">
+            <label for="treatment">Treatment</label>
+            <input type="radio" id="vaccination" name="recordType" value="vaccination">
+            <label for="vaccination">Vaccination</label>
+        </div>
+
+        <!-- Common fields for all record types -->
+        <div class="form-group">
+            <input id="title" type="text" class="form-control" placeholder="Title" required>
+        </div>
+        <div class="form-group">
+            <textarea id="description" class="form-control" placeholder="Description" rows="3" required></textarea>
+        </div>
+        <div class="form-group">
+            <label for="begin">Begin:</label>
+            <input id="begin" type="date" class="form-control" required>
+        </div>
+        <div class="form-group">
+            <label for="end">End:</label>
+            <input id="end" type="date" class="form-control">
+        </div>
+
+        <!-- Type-specific fields -->
+        <div class="form-group specific illness">
+            <input id="severity" type="number" class="form-control" min="1" max="5" placeholder="Severity (1-5)"
+                required>
+        </div>
+        <div class="form-group specific illness">
+            <textarea id="symptoms" class="form-control" placeholder="Symptoms" rows="2" required></textarea>
+        </div>
+        <div class="form-group specific medication">
+            <input id="medicationName" type="text" class="form-control" placeholder="Medication Name" required>
+        </div>
+        <div class="form-group specific medication">
+            <input id="dosage" type="text" class="form-control" placeholder="Dosage (e.g. 1 - 1 - 0)" required>
+        </div>
+        <div class="form-group specific medication">
+            <label for="reason">Reason for Medication:</label>
+            <select id="reason" class="form-control">
+                <option value="">Select a reason</option>
+                <!-- Options will be populated by JavaScript -->
+            </select>
+        </div>
+        <!-- end of type-specific fields -->
+
+        <div class="form-group">
+            <textarea id="comments" class="form-control" placeholder="Comments" rows="3"></textarea>
+        </div>
+        <div class="form-group">
+            <button id="saveButton" type="submit" class="form-control btn btn-primary">Save</button>
+        </div>
+    </form>
+</main>
+
+</html>
