@@ -44,7 +44,9 @@ async function fillMedicationCauseDropdown() {
     const causeDropdown = document.getElementById("reason") as HTMLSelectElement;
     causeDropdown.innerHTML = '<option value="">Select a reason</option>'; // reset the dropdown
 
-    const healthRecordsResponse = await fetch(`${Configuration.ServerUrl}/api/records/${user.id}`);
+    const healthRecordsResponse = await fetch(`${Configuration.ServerUrl}/api/records/${user.id}`, {
+        credentials: "include" // Include cookies in the request
+    });
     if (!healthRecordsResponse.ok) {
         console.error(`Failed to fetch health records: ${healthRecordsResponse.status}`);
         return;
@@ -76,7 +78,8 @@ async function sendRecordToServer(record: HealthRecord | IllnessRecord | Medicat
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify(record)
+            body: JSON.stringify(record),
+            credentials: "include" // Include cookies in the request
         });
         if (!response.ok) {
             throw new Error(`HTTP error! status: ${response.status}`);

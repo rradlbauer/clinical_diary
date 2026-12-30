@@ -4,7 +4,9 @@ import { Configuration } from "./config.js";
 
 async function fetchHealthRecords(userId: number): Promise<(HealthRecord | IllnessRecord | MedicationRecord)[]> {
     try {
-        const response = await fetch(`${Configuration.ServerUrl}/api/records/${userId}`);
+        const response = await fetch(`${Configuration.ServerUrl}/api/records/${userId}`, {
+            credentials: "include" // Include cookies in the request
+        });
         if (!response.ok) {
             throw new Error(`HTTP error! status: ${response.status}`);
         }

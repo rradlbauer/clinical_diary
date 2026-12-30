@@ -17,7 +17,8 @@ send.addEventListener("click", async () => {
             body: JSON.stringify({
                 email: emailValue,
                 password: passwordValue
-            })
+            }),
+            credentials: "include" // Include cookies in the request
         });
         if (response.ok) {
             const user = await response.json() as User;
